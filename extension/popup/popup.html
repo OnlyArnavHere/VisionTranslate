@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Translator</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">翻</span>
+        <h1>Manga Translator</h1>
+      </div>
+      <span class="version">v1.0</span>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">Ready</span>
+    </div>
+
+    <!-- Main Actions -->
+    <div class="actions">
+      <button id="translateBtn" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 8l6 10M4 14h8M10 2v6M13 2l-3 6"/>
+          <path d="M20 22l-4-8-4 8M14.5 18h5"/>
+        </svg>
+        <span>Translate Page</span>
+      </button>
+      <button id="clearBtn" class="btn btn-secondary" disabled>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        <span>Clear Overlays</span>
+      </button>
+    </div>
+
+    <!-- Progress Section -->
+    <div class="progress-section hidden" id="progressSection">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">Processing...</p>
+    </div>
+
+    <!-- Results Info -->
+    <div class="results hidden" id="resultsSection">
+      <div class="result-stat">
+        <span class="result-label">Blocks found</span>
+        <span class="result-value" id="blockCount">0</span>
+      </div>
+      <div class="result-stat">
+        <span class="result-label">Time taken</span>
+        <span class="result-value" id="timeTaken">0s</span>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <label class="setting-item">
+          <span>Backend URL</span>
+          <input type="text" id="backendUrl" value="http://localhost:8000" spellcheck="false">
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
